@@ -1,7 +1,8 @@
 ---
-title: "Advent of Code YYYY Day N"
 year: YYYY
 day: N
+# Only needed if you want a title other than "Advent of Code YYYY Day N"
+# title: "Advent of Code YYYY Day N (practice before AoC 2026 happens)"
 # Only needed if the solution isn't at src/YYYY/DayN.hs in the advent-of-code repo for whatever reason
 # code: src/YYYY/DayNPart2.hs
 draft: true
@@ -19,7 +20,11 @@ draft: true
 -- paste from src/YYYY/DayN.hs
 ```
 
-## Thoughts on Part 2
+## Reflections on Part 1
+
+<!-- Now that part 1 works, how did it go? Any silly mistakes or slow bits? -->
+
+## Initial Thoughts on Part 2
 
 <!-- Before writing any code for part 2, what should my approach be? Is this a simple generalisation or something much more disturbing and evil? -->
 

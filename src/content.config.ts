@@ -29,7 +29,8 @@ const talks = defineCollection({
 const aoc = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/aoc" }),
   schema: z.object({
-    title: z.string(),
+    // Defaults to "Advent of Code <year> Day <day>".
+    title: z.string().optional(),
     description: z.string().optional(),
     year: z.number().int(),
     day: z.number().int().min(1).max(25),

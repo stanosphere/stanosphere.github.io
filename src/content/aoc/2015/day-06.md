@@ -1,5 +1,5 @@
 ---
-title: "Advent of Code 2015 Day 6"
+title: "Advent of Code 2015 Day 6 (practice before AoC 2026 happens)"
 year: 2015
 day: 6
 draft: false

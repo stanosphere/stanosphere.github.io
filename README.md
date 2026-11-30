@@ -56,16 +56,16 @@ mkdir -p src/content/aoc/2026
 cp AoC-template.md src/content/aoc/2026/day-01.md
 ```
 
-Each post links to its puzzle and to its solution in the
-[advent-of-code](https://github.com/stanosphere/advent-of-code) repo, both
+Each post's title, and its links to its puzzle and to its solution in the
+[advent-of-code](https://github.com/stanosphere/advent-of-code) repo, are all
 worked out from `year` and `day`. Frontmatter:
 
 ```yaml
 ---
-title: "Advent of Code 2020 Day 9"
-description: "Optional meta description; falls back to the title."
 year: 2020
 day: 9
+title: "Advent of Code 2020 Day 9" # optional; this is the default
+description: "Optional meta description; falls back to the title."
 code: src/2020/Day9.hs # optional; this is the default
 draft: true
 pubDate: 2026-12-01
