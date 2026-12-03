@@ -194,3 +194,10 @@ getInput = getTreePositions . lines <$> readFile "./fixtures/input3.txt"
     getTreePositions input = [(x, y) | (y, xs) <- zip [0 ..] input, (x, c) <- zip [0 ..] xs, c == '#']
 
 ```
+
+## Final Final Thoughts
+
+After inspecting some of the other solutions it is now clear to me that the real trick to this was actually to consider all pairs of trees.
+For each pair of threes there are only 2 options for where the other trees can go to form a square.
+So if I create a big list of all pairs of trees I could define a simple check function!
+Whereas what I did was go through the trees one by one and kind of "grow out" squares from each tree which is much more conceptually and computationally complicated.
