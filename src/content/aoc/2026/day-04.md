@@ -133,6 +133,7 @@ getInput = lines <$> readFile "./fixtures/input4.txt"
 - until I realised that I could just merge all my chunks together!
 - I likely could have defined some `Monoid` instance for my chunk merging but didn't for whatever reason
   - neutral element would be `repeat '?'`, which I've used as the initial value for my fold below
+- from day 5 I realise I can use `until` rather than `find` for this sort of thing, and I do prefer it
 
 ## Final Full Solution
 
@@ -140,9 +141,8 @@ getInput = lines <$> readFile "./fixtures/input4.txt"
 module Day4 where
 
 import Control.Monad (foldM)
-import Data.Foldable (find)
 import Data.List.Extra (chunksOf)
-import Data.Maybe (fromMaybe, isJust)
+import Data.Maybe (isJust)
 import Data.Monoid (Sum (..))
 
 part1 :: IO (Sum Int)
@@ -152,9 +152,7 @@ part2 :: IO Int
 part2 = getShortestSeq . concat <$> getInput
 
 getShortestSeq :: [Char] -> Int
-getShortestSeq xs = fromMaybe len . find (isJust . mergeAllChunks . (`chunksOf` xs)) $ [1 .. len]
-  where
-    len = length xs
+getShortestSeq xs = until (isJust . mergeAllChunks . (`chunksOf` xs)) (+ 1) (1)
 
 mergeAllChunks :: [[Char]] -> Maybe [Char]
 mergeAllChunks [] = Nothing
@@ -171,5 +169,4 @@ mergeChars _ _ = Nothing
 
 getInput :: IO [String]
 getInput = lines <$> readFile "./fixtures/input4.txt"
-
 ```
